@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fiji Campus Bus & Weather Dashboard</title>
+<style>
+    /* ---------- CSS Styling for a clean, modern, responsive dashboard ---------- */
+    :root {
+        --primary-color: #0056b3;
+        --secondary-color: #28a745;
+        --background-color: #f4f7f6;
+        --card-background: #ffffff;
+        --text-color: #333333;
+        --error-color: #d93025;
+        --border-radius: 12px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+        font-family: Arial, Helvetica, sans-serif;
+        background-color: var(--background-color);
+        color: var(--text-color);
+        margin: 0;
+        padding: 24px;
+        display: flex;
+        justify-content: center;
+    }
+
+    .dashboard {
+        width: 100%;
+        max-width: 420px;
+    }
+
+    h1 {
+        text-align: center;
+        color: var(--primary-color);
+        font-size: 1.6rem;
+        margin-bottom: 20px;
+    }
+
+    .card {
+        background: var(--card-background);
+        border-radius: var(--border-radius);
+        padding: 18px;
+        margin-bottom: 20px;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    }
+
+    .card h2 {
+        color: var(--primary-color);
+        font-size: 1.1rem;
+        margin-top: 0;
+        margin-bottom: 8px;
+    }
+
+    .card p.description {
+        font-size: 0.85rem;
+        color: #666;
+        margin-top: 0;
+        margin-bottom: 14px;
+    }
+
+    label {
+        display: block;
+        font-size: 0.85rem;
+        margin-bottom: 6px;
+        font-weight: bold;
+    }
+
+    input[type="number"] {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        font-size: 1rem;
+        margin-bottom: 12px;
+    }
+
+    button {
+        width: 100%;
+        padding: 12px;
+        background-color: var(--primary-color);
+        color: #fff;
+        border: none;
+        border-radius: 8px;
+        font-size: 1rem;
+        cursor: pointer;
+    }
+
+    button:hover { background-color: #00408a; }
+
+    #result {
+        margin-top: 12px;
+        padding: 10px;
+        background: #eef3f8;
+        border-radius: 8px;
+        text-align: center;
+        font-size: 0.9rem;
+        color: #555;
+    }
+
+    #result.error {
+        background: #fdecea;
+        color: var(--error-color);
+        font-weight: bold;
+    }
+
+    .weather-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .weather-temp {
+        font-size: 1.6rem;
+        font-weight: bold;
+        color: var(--secondary-color);
+    }
+</style>
+</head>
+<body>
+
+<div class="dashboard">
+    <h1>Fiji Campus Dashboard</h1>
+
+    <!-- ============ CARD 1: Bus Fare Calculator ============ -->
+    <div class="card">
+        <h2>Bus Fare Calculator</h2>
+        <p class="description">Calculate how many rides you can take based on your budget (assuming $1.50 per ride).</p>
+
+        <label for="budgetInput">Enter your budget (FJD):</label>
+        <input type="number" id="budgetInput" placeholder="e.g., 10.00" step="0.01">
+
+        <button onclick="calculateRides()">Calculate Rides</button>
+
+        <div id="result">Your results will appear here...</div>
+    </div>
+
+    <!-- ============ CARD 2: Weather Forecast (Challenge Task: Nadi) ============ -->
+    <div class="card">
+        <h2>Nadi Weather Forecast</h2>
+        <div class="weather-row">
+            <div>
+                <p style="margin:0;"><strong>Location:</strong> Nadi, Fiji</p>
+                <p style="margin:0;">Condition: <span id="condition">Partly Sunny</span></p>
+                <p style="margin:0;">Humidity: <span id="humidity">68%</span></p>
+            </div>
+            <div class="weather-temp" id="temperature">27.4&deg;C</div>
+        </div>
+    </div>
+</div>
+
+<script>
+    /* ================================================================
+       DATA: fixed constant used by the app's logic
+       ================================================================ */
+    const FARE_PER_RIDE = 1.50; // Cost of a single bus ride in FJD
+
+    /* ================================================================
+       INSTRUCTIONS (CODE): the calculation + validation logic
+       ================================================================
+       Bug fix applied here: the original version allowed negative
+       numbers and blank input to pass through un-checked. We now
+       validate before doing any math, and show a clear red error
+       message instead of NaN or a nonsense ride count.
+    */
+    function calculateRides() {
+        const input = document.getElementById('budgetInput');
+        const resultBox = document.getElementById('result');
+        const budget = parseFloat(input.value);
+
+        // Validation: reject empty input, non-numbers, and negative amounts
+        if (input.value.trim() === '' || isNaN(budget) || budget < 0) {
+            resultBox.textContent = 'Please enter a valid positive dollar amount.';
+            resultBox.classList.add('error');
+            return;
+        }
+
+        const rides = Math.floor(budget / FARE_PER_RIDE);
+        resultBox.classList.remove('error');
+        resultBox.textContent = `With $${budget.toFixed(2)} FJD, you can take ${rides} bus ride${rides === 1 ? '' : 's'}.`;
+    }
+
+    /* ================================================================
+       DOCUMENTATION: this comment block itself, plus the descriptive
+       <p class="description"> text shown in the UI, are the
+       "Documentation" part of the three core software components.
+       (Weather values above are static placeholder data, since this
+       simple demo does not call a live weather API.)
+       ================================================================ */
+</script>
+
+</body>
+</html>
